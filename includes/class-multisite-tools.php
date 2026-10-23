@@ -36,6 +36,7 @@ final class Multisite_Tools {
 		'social-graph'          => 'MST_Social_Graph',
 		'blocks'                => 'MST_Blocks',
 		'user-audit'            => 'MST_User_Audit',
+		'server-imports'        => 'MST_Server_Imports',
 		'hide-usernames'        => 'MST_Hide_Usernames',
 		'disable-xmlrpc'        => 'MST_Disable_Xmlrpc',
 		'disable-file-editor'   => 'MST_Disable_File_Editor',

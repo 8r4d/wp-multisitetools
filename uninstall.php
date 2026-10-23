@@ -13,6 +13,8 @@ delete_site_option( 'mst_post_types_since' );
 delete_site_option( 'mst_user_audit_since' );
 delete_site_option( 'network_digest_source_site_ids' );
 delete_site_option( 'network_digest_posts_per_source' );
+delete_site_option( 'mst_server_imports_dir' );
+delete_site_option( 'mst_server_imports_media_access' );
 
 // User audit's recorded logins (user meta is network-wide).
 delete_metadata( 'user', 0, 'mst_last_login', '', true );

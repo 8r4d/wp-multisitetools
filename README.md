@@ -8,7 +8,7 @@ Copy this folder to `wp-content/plugins/multisite-tools/` and **Network Activate
 
 ## Settings
 
-**Network Admin › Settings › Multisite Multitools** (also linked from the plugin's row on Network Admin › Plugins) has a tab for each module category (**Network administration**, **Content & publishing**, **Sharing & SEO**, **Blocks** and **Security & privacy**), each listing its modules with a checkbox to switch them on or off network-wide. Each tab saves only its own modules. Modules are on by default, including newly added ones, until they're switched off. The exceptions are Hide toolbar comments and the hardening switches on the Security & privacy tab (Disable XML-RPC, Disable file editor, Hide WordPress version), which start off because they can change how sites behave.
+**Network Admin › Settings › Multisite Multitools** (also linked from the plugin's row on Network Admin › Plugins) has a tab for each module category (**Network administration**, **Content & publishing**, **Sharing & SEO**, **Blocks** and **Security & privacy**), each listing its modules with a checkbox to switch them on or off network-wide. Each tab saves only its own modules. Modules are on by default, including newly added ones, until they're switched off. The exceptions are Hide toolbar comments, Import from server and the hardening switches on the Security & privacy tab (Disable XML-RPC, Disable file editor, Hide WordPress version), which start off because they can change how sites behave.
 
 The **Site colours** tab sets a colour for each active site, using the standard WordPress colour picker. The colour marks the site wherever the plugin lists sites: the Calendar, the Posts by Site widget, the Plugin and Theme usage columns, the Copy to site confirmation and, with the Toolbar site colours module, the admin toolbar. Sites without a custom colour get a default from a 10-colour palette based on their site ID, so a site has the same colour on every screen and for every user. **Default** in the picker clears a custom colour. Deleting a site removes its colour.
 
@@ -203,6 +203,17 @@ Adds **Network Admin › Users › Audit**: every user in the network with their
 Tabs list each kind, with a search by username, name or email and 100 users per page. Admins who haven't logged in for 90 days are listed first and counted in a warning at the top, since unused accounts with admin rights are a common way in. It's a report only: change roles or remove users from the linked screens.
 
 WordPress doesn't record logins, so from when the module is switched on it saves each login's time in the user's `mst_last_login` meta. Users with a live login session also have that session's start time, which fills in for those who logged in before. Until logins have been recorded for 90 days, a user without a recorded login isn't flagged as inactive, and the page says when recording started. Switching the module off and on again restarts that clock, since logins weren't recorded in between. Everything is read fresh on each visit, with one query for users, one per 500 sites for roles and one for logins.
+
+### Import from server
+
+For servers whose upload size limit is too small for large plugins, themes or media. Upload files to a folder on the server by FTP or SFTP, then bring them into WordPress from there. It starts **off**.
+
+- **Network Admin › Plugins › Install from Server** and **Network Admin › Themes › Install from Server** list the folder's `.zip` files, each with an **Install** button. Tick **Replace the installed one** to update a plugin or theme that's already installed. Installing uses WordPress's own installer, so it asks for FTP details if the server needs them, and finishes with the usual **Network Activate** / **Network Enable** links. Only super admins can install.
+- **Media › Import from Server** on each site lists the folder's files whose type the site allows. Tick the ones to add and click **Import selected files**. Each file is added with `media_handle_sideload()`, so the site's allowed file types and storage quota still apply, and thumbnails are made as for an upload; only the upload size limit is skipped.
+
+Files are copied, not moved, so the same file can be imported on several sites. Tick **Delete … after importing** to remove each file from the folder once it's been imported (along with any subfolders it leaves empty). Subfolders are listed up to 5 levels deep, newest files first, up to 500 files. Hidden files are ignored.
+
+Set the folder under **Network Admin › Settings › Server Imports**. It defaults to `wp-content/server-imports`, and is created if it doesn't exist. A folder outside the web root is safest, if your FTP account can reach one. When WordPress can write to the folder, it adds an `.htaccess` that stops Apache serving its files and an empty `index.php`; on nginx, add a rule denying access to it. WordPress's own folders (the WordPress folder or any folder containing it, `wp-content`, `plugins` and `themes`) are refused. Media imports are for super admins only, unless **Who can import media** is set to **Anyone who can upload files on the site**; the folder is shared by every site, so that lets authors on any site see and import everything in it.
 
 ### Hide usernames
 
