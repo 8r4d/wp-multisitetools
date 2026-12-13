@@ -26,6 +26,7 @@ final class Multisite_Tools {
 		'toolbar-colors'        => 'MST_Toolbar_Colors',
 		'queuebar'              => 'MST_Queuebar',
 		'hide-toolbar-comments' => 'MST_Hide_Toolbar_Comments',
+		'random-taglines'       => 'MST_Random_Taglines',
 		'default-author'        => 'MST_Default_Author',
 		'copy-post'             => 'MST_Copy_Post',
 		'calendar'              => 'MST_Calendar',

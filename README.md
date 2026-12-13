@@ -8,7 +8,7 @@ Copy this folder to `wp-content/plugins/multisite-tools/` and **Network Activate
 
 ## Settings
 
-**Network Admin › Settings › Multisite Multitools** (also linked from the plugin's row on Network Admin › Plugins) has a tab for each module category (**Network administration**, **Content & publishing**, **Sharing & SEO**, **Blocks** and **Security & privacy**), each listing its modules with a checkbox to switch them on or off network-wide. Each tab saves only its own modules. Modules are on by default, including newly added ones, until they're switched off. The exceptions are Hide toolbar comments, Import from server and the hardening switches on the Security & privacy tab (Disable XML-RPC, Disable file editor, Hide WordPress version), which start off because they can change how sites behave.
+**Network Admin › Settings › Multisite Multitools** (also linked from the plugin's row on Network Admin › Plugins) has a tab for each module category (**Network administration**, **Content & publishing**, **Sharing & SEO**, **Blocks** and **Security & privacy**), each listing its modules with a checkbox to switch them on or off network-wide. Each tab saves only its own modules. Modules are on by default, including newly added ones, until they're switched off. The exceptions are Hide toolbar comments, Random taglines, Import from server and the hardening switches on the Security & privacy tab (Disable XML-RPC, Disable file editor, Hide WordPress version), which start off because they can change how sites behave.
 
 The **Site colours** tab sets a colour for each active site, using the standard WordPress colour picker. The colour marks the site wherever the plugin lists sites: the Calendar, the Posts by Site widget, the Plugin and Theme usage columns, the Copy to site confirmation and, with the Toolbar site colours module, the admin toolbar. Sites without a custom colour get a default from a 10-colour palette based on their site ID, so a site has the same colour on every screen and for every user. **Default** in the picker clears a custom colour. Deleting a site removes its colour.
 
@@ -70,6 +70,12 @@ It also adds a **Posts by Site** widget to Network Admin › Dashboard: a table 
 ### Hide toolbar comments
 
 Removes the comments bubble, with its count of comments awaiting moderation, from the admin toolbar on every site. Comments are still under **Comments** in each site's admin menu. It starts **off**, since it changes the toolbar for everyone.
+
+### Random taglines
+
+Lets each site rotate its tagline. Under **Settings › Taglines** on each site, add alternate taglines, one per line. Each page view on the front end then shows one picked at random from the site's own tagline (set under Settings › General) and its alternates, wherever the theme shows the tagline: the header, the Site Tagline block, the browser title on the home page and so on. One tagline is picked per page view, so they all match on a page. A site with no alternates keeps its tagline as usual. It starts **off**, since it changes what visitors see.
+
+The admin, REST API, cron, WP-CLI and the Customizer preview always see the real tagline, so editing it is unaffected. Page caching will show the same tagline until the cached page expires. The alternates are stored in each site's `mst_taglines` option.
 
 ### Default author
 
