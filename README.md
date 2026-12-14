@@ -90,7 +90,12 @@ It uses the same `dpa_default_author` option as the standalone Default Post Auth
 Adds **Dashboard › Calendar** in Network Admin and on every site, covering every site you can edit posts on (all active sites for super admins):
 
 - **Month**: a calendar grid of published and scheduled posts, colour-coded by site, with a site filter and a legend. Scheduled posts have a dashed outline; missed ones a red edge. Click a post for a popup with its site, status, date and author, plus **Edit** and **View**/**Preview** links.
-- **Agenda**: everything scheduled from now on, grouped by day ("Today", "Tomorrow", then dates), with any missed scheduled posts flagged at the top.
+- **Agenda**: everything scheduled from now on, grouped by day ("Today", "Tomorrow", then dates), with any missed scheduled posts flagged at the top. Sites with an editorial schedule also get a list of **open slots**: due days in the next 14 days with nothing published or scheduled, each with a **Write a post** link.
+- **Schedule**: each site's **editorial schedule**, the weekdays it should post on, as a grid of checkboxes per site. You can change a site's schedule if you can edit others' posts there (Editors and up), or are a super admin.
+
+On the month grid, each day a site is due to post shows a dot in the site's colour beside the date: **filled** if the site has a post that day (published or scheduled), a **ring** if nothing is booked yet (click it to start a post on that site), or a **faded dashed ring** if the day has passed with nothing published. The legend lists each site's schedule, e.g. "Posts due Wednesdays and Sundays".
+
+Each site with a schedule gets an **Editorial schedule** widget on its dashboard, headed with the reminder ("Posts due Wednesdays and Sundays") and listing its due days over the next two weeks with what's booked for each. Network Admin › Dashboard gets an **Editorial schedules** widget listing every site with a schedule and how many open slots it has in the next two weeks. Schedules are stored in each site's `mst_editorial_schedule` option. Due days are worked out in the time zone of the site you're viewing from.
 
 Posts appear at their own site's local date and time, since sites can be in different time zones. Only the `post` post type is shown (see `MST_Calendar::POST_TYPES`), drafts aren't included, and each site contributes at most 500 posts per view. Posts are read with one indexed query per 100 sites, so the page stays quick on large networks.
 
