@@ -148,6 +148,22 @@ Terms are matched by exact slug, since each site has its own tags and categories
 
 Each post's list is cached in its post meta (`_mst_related_posts`). A network-wide counter is bumped whenever a post is published, edited, unpublished or deleted on any site, a site's name changes, or a site is updated or removed, which makes every cached list rebuild on its next view. Changing a site's settings does the same for that site, and lists expire after 12 hours as a fallback. The styles are in `assets/related-posts.css`, and every class starts with `mst-related`, so themes can override them.
 
+### Content stats
+
+Three shortcodes for word and post counts, usable in any post, page or widget on any site:
+
+| Shortcode | Shows |
+| --- | --- |
+| `[mst_word_count]` | Words in the current post. `id="123"` counts another post on the same site. |
+| `[mst_word_count_total]` | Words in every published post on this site. |
+| `[mst_post_count]` | Published posts on this site. `cat="news"` and `tag="travel"` (slugs, comma-separated) narrow it down. |
+
+The two totals take `type="post,page"` to count other post types (default `post`), and `sites="all"` to count every active site in the network, or `sites="1,4"` for particular site IDs, e.g. `[mst_word_count_total sites="all"]` for words written across the whole network. Numbers are formatted for the site's language (e.g. `12,345`).
+
+Words are counted the way a word processor counts them, so the numbers should be close to Word's or Google Docs'. HTML tags, block-editor markup (`<!-- wp:paragraph -->`), image and link URLs, scripts and shortcode tags are left out, though text inside a shortcode such as a `[caption]` counts. What's left is split on spaces, and every piece with a letter or number in it is a word: `don’t`, `café`, `2024`, `$50` and `well-known` are one word each, and a lone `—` or `&` is none. Each Chinese, Japanese or Korean character counts as a word. Only post content counts, not titles, excerpts or custom fields.
+
+Word totals are cached per site and cleared whenever a post on that site changes, so a total is read from the database only after an edit; they're stored in each site's `mst_word_totals` transient. Post counts aren't cached, since they're a single query.
+
 ### Tag alignment
 
 Adds **Network Admin › Sites › Tags**: a report comparing post tags across sites, to help bring them into line. Since Related posts matches tags across sites by exact slug, aligned tags give it more to match. Each tag lists the sites that have it, with its post count on each (linking to that site's Posts screen filtered by the tag) and an **Edit** link to that site's Edit Tag screen, where other changes are made by hand. Two changes can be made from the report itself: copying a tag to another site (see **One site only**) and merging variants (see **Merging tags**).
