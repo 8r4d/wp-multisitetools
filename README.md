@@ -50,6 +50,20 @@ Post types are registered in code on each request, so Network Admin can't see an
 
 **Delete…** on an orphan opens a dry run showing how many posts, revisions, custom fields, comments, term assignments and attached media items are affected. Type the post type's name to confirm, and the posts are permanently deleted in batches of 50 with `wp_delete_post()`, along with their revisions, custom fields, comments and term assignments (term counts are updated). Attached media is kept and detached. The page re-checks that the type is still unregistered before every batch. There's no undo, so back up the site's database first. Only super admins (`manage_network`) can see the page or delete content. Archived, spam and deactivated sites aren't checked, since they can't report their post types.
 
+### Media usage
+
+Adds **Network Admin › Sites › Media Usage**: how much disk space each site's uploads take, and what's taking it. Click **Scan all sites** (or **Scan** on one site) to read the uploads folders. Sites are scanned one at a time, with progress shown, and the results are kept until the next scan, so the page loads instantly and shows when each site was last scanned.
+
+Each file in a site's uploads folder is matched against its Media Library and counted as one of:
+
+- **Originals**: files uploaded to the library. For a big image WordPress scaled down, this is the untouched upload.
+- **Resized copies**: the thumbnails and other sizes WordPress makes from each image (and PDF), the `-scaled` version of big images, and backups kept by the image editor.
+- **Not in library**: files no library item refers to, such as plugin caches and generated styles, files added by FTP, or leftovers from deleted items.
+
+The network table lists every site, largest first, with its total size (with a bar split by those three groups), files, library items, the space taken by each group, its share of the site's storage quota (when **Site upload space** is limited under Network Settings) and when it was scanned. A summary above it adds up the network. Click a site for its breakdown by file type (images, video, audio, documents, archives, other) and by folder (each year, newest first, then folders made by plugins), its 25 largest library items (each with its copies, linking to its edit screen) and its 25 largest files not in the library. Library items whose original file is missing from the disk are counted and flagged, since they show as broken wherever they're used.
+
+Sizes are read from the disk, since attachment metadata only records file sizes for uploads since WordPress 6.0 and says nothing of files outside the library. Links aren't followed, and the main site's scan skips `uploads/sites/`, where the other sites' files are, as WordPress's own quota does. Media offloaded to a cloud service (S3 and the like) isn't on the disk, so it isn't counted. A site with a very large number of files may take longer to scan than the web server allows for one request; if so the scan stops with a message. Results are kept in each site's `mst_media_usage` option.
+
 ### Network search
 
 Adds **Network Admin › Dashboard › Search** (also in the toolbar under My Sites › Network Admin): search post and page titles across every active site, optionally including content, filtered by type and status. Results show the site (with its colour), type, status and date, newest first, with the match highlighted and **Edit** and **View**/**Preview** links. Up to 50 results per site are shown.

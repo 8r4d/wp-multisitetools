@@ -22,6 +22,7 @@ final class Multisite_Tools {
 		'theme-usage'           => 'MST_Theme_Usage',
 		'site-overview'         => 'MST_Site_Overview',
 		'post-type-inventory'   => 'MST_Post_Type_Inventory',
+		'media-usage'           => 'MST_Media_Usage',
 		'network-search'        => 'MST_Network_Search',
 		'toolbar-colors'        => 'MST_Toolbar_Colors',
 		'queuebar'              => 'MST_Queuebar',
